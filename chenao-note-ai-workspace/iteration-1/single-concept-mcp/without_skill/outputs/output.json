@@ -1,0 +1,64 @@
+[
+  {
+    "filename": "MCP协议原理与三层架构.md",
+    "title": "MCP协议原理与三层架构",
+    "aliases": ["Model Context Protocol", "MCP三层架构"],
+    "tags": ["MCP", "协议", "AI工具", "架构"],
+    "created": "2026-06-02",
+    "source_session": "019e68d7-3825-7090-8479-cce2d72e28f5",
+    "source_date": "2026-05-27",
+    "summary": "MCP 是让模型侧客户端与能力提供方用统一协议通信的规范，分为协议层（语义操作类型）、传输层（stdio / HTTP+SSE）、实现层（Server 开发）三层架构。心智模型：MCP 是能力协议而非插件系统，Server 声明能力，Client 决定何时调用。",
+    "key_concepts": [
+      {
+        "concept": "MCP 定义",
+        "detail": "Model Context Protocol，标准化工具调用、资源读取、提示词模板能力的通信规范"
+      },
+      {
+        "concept": "协议层操作",
+        "detail": "tools/list、tools/call、resources/*、prompts/*"
+      },
+      {
+        "concept": "传输层选项",
+        "detail": "stdio（本地子进程）、HTTP+SSE/Streamable HTTP（远程部署）"
+      },
+      {
+        "concept": "实现层职责",
+        "detail": "注册工具定义（JSON Schema）、实现执行逻辑、暴露资源/prompts、返回结构化结果"
+      },
+      {
+        "concept": "心智模型",
+        "detail": "MCP 是能力协议；Server 声明「我会什么」，Client 决定「何时调用」"
+      }
+    ],
+    "related_notes": ["MCP Server与业务脚本的边界"]
+  },
+  {
+    "filename": "MCP Server与业务脚本的边界.md",
+    "title": "MCP Server与业务脚本的边界",
+    "aliases": ["MCP与脚本的关系", "MCP能力分离"],
+    "tags": ["MCP", "架构", "设计原则"],
+    "created": "2026-06-02",
+    "source_session": "019e68d7-3825-7090-8479-cce2d72e28f5",
+    "source_date": "2026-05-27",
+    "summary": "MCP 只是协议+服务接口层，业务脚本/逻辑不必放在 MCP 内。MCP Server 负责暴露能力入口，实际执行可以内联、外部脚本调用或 HTTP 调用，两者解耦独立演进。",
+    "key_concepts": [
+      {
+        "concept": "MCP 边界",
+        "detail": "MCP = 能力入口 + 协议规范；业务脚本 = 能力实现"
+      },
+      {
+        "concept": "三种实现方式",
+        "detail": "内联逻辑 / 调用外部脚本或 CLI 或 SDK / 组合内部模块"
+      },
+      {
+        "concept": "典型调用链",
+        "detail": "client -> MCP server -> 脚本/服务（脚本层非必须）"
+      },
+      {
+        "concept": "关键原则",
+        "detail": "Client 只与 MCP Server 对话；MCP Server 决定执行方式；MCP 与业务实现解耦"
+      }
+    ],
+    "related_notes": ["MCP协议原理与三层架构"]
+  }
+]

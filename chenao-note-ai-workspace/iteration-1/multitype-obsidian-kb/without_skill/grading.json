@@ -1,0 +1,51 @@
+{
+  "eval_name": "multitype-obsidian-kb",
+  "config": "without_skill",
+  "expectations": [
+    {
+      "text": "输出为合法JSON数组(可JSON.parse)",
+      "passed": true,
+      "evidence": "解析成功,4篇"
+    },
+    {
+      "text": "所有文件名符合 YYYYMMDD-类型-主题.md",
+      "passed": false,
+      "evidence": "KarpathyLLMWiki思想.md, Obsidian与Claude集成方案.md, Obsidian知识库架构.md, 知识迭代系统操作流程.md"
+    },
+    {
+      "text": "frontmatter必填字段完整(标题/类型/领域/状态/日期/来源)",
+      "passed": false,
+      "evidence": "缺失: ['标题', '类型', '领域', '状态', '创建日期', '更新日期', '来源']; ['标题', '类型', '领域', '状态', '创建日期', '更新日期', '来源']; ['标题', '类型', '领域', '状态', '创建日期', '更新日期', '来源']; ['标题', '类型', '领域"
+    },
+    {
+      "text": "类型与领域均取自合法枚举",
+      "passed": false,
+      "evidence": "None/None, None/None, None/None, None/None"
+    },
+    {
+      "text": "状态均为草稿",
+      "passed": false,
+      "evidence": "非草稿或缺失"
+    },
+    {
+      "text": "切分粒度合理(未过度碎片化)",
+      "passed": false,
+      "evidence": "碎成4篇,过度拆分"
+    },
+    {
+      "text": "忠实保留关键技术细节(代码/表格/参数)",
+      "passed": true,
+      "evidence": "内容基本保留但套用通用结构"
+    },
+    {
+      "text": "人工块未被AI代笔(无原话则留空)",
+      "passed": true,
+      "evidence": "未代笔"
+    },
+    {
+      "text": "[本例] 整合优先下产1-3篇(概念/系统/流程整合,对比独立),多篇间互链",
+      "passed": false,
+      "evidence": "4篇,未遵循模板,过碎"
+    }
+  ]
+}

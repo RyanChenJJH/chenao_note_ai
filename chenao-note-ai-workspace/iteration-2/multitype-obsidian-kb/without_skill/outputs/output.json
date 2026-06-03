@@ -1,0 +1,52 @@
+[
+  {
+    "filename": "KarpathyLLMWiki思想.md",
+    "title": "Karpathy LLM Wiki 思想",
+    "type": "concept",
+    "tags": ["concept", "ai", "llm", "knowledge-management"],
+    "status": "complete",
+    "created": "2026-06-02",
+    "aliases": ["卡帕西知识库思想", "LLM Wiki方法论"],
+    "summary": "Karpathy 提出的人机协作知识库方法论：人类负责策展判断，LLM 负责书记维护（更新引用、消除矛盾、保持一致性）。三层架构：原始素材 → Wiki层（LLM维护）→ Schema（行为规则）。",
+    "links": ["Obsidian知识库架构", "Obsidian与Claude集成方案", "知识迭代系统操作流程"],
+    "source_conversation": "我想了解obsidian，构建知识数据库.md",
+    "source_url": "https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f"
+  },
+  {
+    "filename": "Obsidian知识库架构.md",
+    "title": "Obsidian 知识库架构",
+    "type": "tool",
+    "tags": ["tool", "obsidian", "knowledge-management", "system-design"],
+    "status": "complete",
+    "created": "2026-06-02",
+    "aliases": ["Obsidian Vault结构", "知识库文件夹结构"],
+    "summary": "基于 Karpathy 思想设计的 Obsidian Vault 文件夹结构。五大分区：00_Inbox（缓冲）、01_Sources（只读原料）、02_Wiki（LLM维护核心库）、03_Daily（日记）、04_Templates（模板）。配合 schema.md 规范 LLM 行为。",
+    "links": ["KarpathyLLMWiki思想", "Obsidian与Claude集成方案", "知识迭代系统操作流程"],
+    "source_conversation": "我想了解obsidian，构建知识数据库.md",
+    "vault_path": "E:\\Work2\\Obsidians_database"
+  },
+  {
+    "filename": "Obsidian与Claude集成方案.md",
+    "title": "Obsidian 与 Claude 集成方案",
+    "type": "synthesis",
+    "tags": ["synthesis", "obsidian", "claude", "ai", "integration"],
+    "status": "complete",
+    "created": "2026-06-02",
+    "aliases": ["Obsidian Claude工作流", "AI知识库集成"],
+    "summary": "对比五种 Obsidian+Claude 集成方式（MCP、Local RAG、Claude Projects、Smart Connections、realclaudian），推荐 realclaudian（日常轻量任务）+ Claude Code（批量复杂操作）双轨方案，realclaudian 模型建议从 haiku 切换为 sonnet。",
+    "links": ["KarpathyLLMWiki思想", "Obsidian知识库架构", "知识迭代系统操作流程"],
+    "source_conversation": "我想了解obsidian，构建知识数据库.md"
+  },
+  {
+    "filename": "知识迭代系统操作流程.md",
+    "title": "知识迭代系统操作流程",
+    "type": "concept",
+    "tags": ["concept", "knowledge-management", "workflow", "obsidian", "llm"],
+    "status": "complete",
+    "created": "2026-06-02",
+    "aliases": ["知识库操作SOP", "Ingest Lint流程"],
+    "summary": "三大核心操作循环：①Ingest（摄入，每次学习后）—用 obsidian-clipper 剪藏到 Inbox，由 Claude 提取概念更新 Wiki；②Query+Save（深度问答后直接保存 Synthesis）；③Lint（每周校验，查矛盾/孤儿页/缺失链接）。包含可直接复制的 realclaudian 标准指令。",
+    "links": ["KarpathyLLMWiki思想", "Obsidian知识库架构", "Obsidian与Claude集成方案"],
+    "source_conversation": "我想了解obsidian，构建知识数据库.md"
+  }
+]

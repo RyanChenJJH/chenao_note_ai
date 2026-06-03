@@ -1,0 +1,51 @@
+{
+  "eval_name": "multitype-obsidian-kb",
+  "config": "with_skill",
+  "expectations": [
+    {
+      "text": "符合输出契约(哨兵块,后端可无损解析、无转义崩溃风险)",
+      "passed": true,
+      "evidence": "sentinel格式良好,1块"
+    },
+    {
+      "text": "所有文件名符合 YYYYMMDD-类型-主题.md",
+      "passed": true,
+      "evidence": "20260602-概念-Karpathy式LLM知识库与Obsidian实践.md"
+    },
+    {
+      "text": "frontmatter必填字段完整",
+      "passed": true,
+      "evidence": "全部完整"
+    },
+    {
+      "text": "类型与领域均取自合法枚举",
+      "passed": true,
+      "evidence": "概念/技术沉淀"
+    },
+    {
+      "text": "状态均为草稿",
+      "passed": true,
+      "evidence": "状态=草稿"
+    },
+    {
+      "text": "切分按主题(同主题不因多类型而拆;项目执行类应0篇)",
+      "passed": true,
+      "evidence": "1篇(was2):概念骨架吸收对比表/三大流程/schema为小节"
+    },
+    {
+      "text": "忠实保留关键技术细节(代码/表格/参数)",
+      "passed": true,
+      "evidence": "文件夹树/schema/指令模板/四方案表/haiku→sonnet全保留,且对比表忠实未过度演绎"
+    },
+    {
+      "text": "人工块未被AI代笔",
+      "passed": true,
+      "evidence": "未代笔"
+    },
+    {
+      "text": "[本例] 同一主题合为1篇,对比/流程作为小节而非拆独立页",
+      "passed": true,
+      "evidence": "同主题合1篇,对比作小节,未拆对比页"
+    }
+  ]
+}

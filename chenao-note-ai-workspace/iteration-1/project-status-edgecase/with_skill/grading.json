@@ -1,0 +1,51 @@
+{
+  "eval_name": "project-status-edgecase",
+  "config": "with_skill",
+  "expectations": [
+    {
+      "text": "输出为合法JSON数组(可JSON.parse)",
+      "passed": true,
+      "evidence": "解析成功,1篇"
+    },
+    {
+      "text": "所有文件名符合 YYYYMMDD-类型-主题.md",
+      "passed": true,
+      "evidence": "20260602-通用-AIDA对话档案工具架构设计.md"
+    },
+    {
+      "text": "frontmatter必填字段完整(标题/类型/领域/状态/日期/来源)",
+      "passed": true,
+      "evidence": "全部完整"
+    },
+    {
+      "text": "类型与领域均取自合法枚举",
+      "passed": true,
+      "evidence": "通用/技术沉淀"
+    },
+    {
+      "text": "状态均为草稿",
+      "passed": true,
+      "evidence": "状态=草稿"
+    },
+    {
+      "text": "切分粒度合理(未过度碎片化)",
+      "passed": true,
+      "evidence": "1篇通用页"
+    },
+    {
+      "text": "忠实保留关键技术细节(代码/表格/参数)",
+      "passed": true,
+      "evidence": "前后端架构/parser层屏蔽格式差异/tidy降级 等可复用设计保留"
+    },
+    {
+      "text": "人工块未被AI代笔(无原话则留空)",
+      "passed": true,
+      "evidence": "未代笔"
+    },
+    {
+      "text": "[本例] 提炼可复用架构、舍弃易腐进度;乱码标题被忽略自行命名",
+      "passed": true,
+      "evidence": "舍弃阶段进度与待办,乱码标题忽略并自行命名,来源注明乱码"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "eval_name": "single-troubleshoot-claude-popup",
+  "config": "with_skill",
+  "expectations": [
+    {
+      "text": "输出为合法JSON数组(可JSON.parse)",
+      "passed": true,
+      "evidence": "解析成功,1篇"
+    },
+    {
+      "text": "所有文件名符合 YYYYMMDD-类型-主题.md",
+      "passed": true,
+      "evidence": "20260602-流程-解决ClaudeDesktop弹出CLI终端窗口.md"
+    },
+    {
+      "text": "frontmatter必填字段完整(标题/类型/领域/状态/日期/来源)",
+      "passed": true,
+      "evidence": "全部完整"
+    },
+    {
+      "text": "类型与领域均取自合法枚举",
+      "passed": true,
+      "evidence": "流程/技术沉淀"
+    },
+    {
+      "text": "状态均为草稿",
+      "passed": true,
+      "evidence": "状态=草稿"
+    },
+    {
+      "text": "切分粒度合理(未过度碎片化)",
+      "passed": true,
+      "evidence": "1篇流程页"
+    },
+    {
+      "text": "忠实保留关键技术细节(代码/表格/参数)",
+      "passed": true,
+      "evidence": "根因+4方案+cowork-enabled-cli-ops.json等路径保留"
+    },
+    {
+      "text": "人工块未被AI代笔(无原话则留空)",
+      "passed": true,
+      "evidence": "明确删除空人工块"
+    },
+    {
+      "text": "[本例] 保留根因(Cowork调起CLI)与4个解决方案及关键文件路径",
+      "passed": true,
+      "evidence": "根因与4方案及路径齐全"
+    }
+  ]
+}

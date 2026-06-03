@@ -1,0 +1,33 @@
+[
+  {
+    "id": "aida-architecture",
+    "title": "AI 对话档案工具 -- 项目架构",
+    "filename": "ai-dialog-archive-tool-architecture.md",
+    "type": "architecture",
+    "tags": ["项目架构", "Node", "React", "Vite", "Obsidian", "jsonl解析", "parser抽象"],
+    "source_session": "019e826c-c296-7622-b8b9-7b2e9e06841a",
+    "date": "2026-06-01",
+    "summary": "本地网页工具，将 Claude Code / Codex CLI 对话记录（.jsonl）按轮次导出为 Markdown 存入 Obsidian。后端纯 Node（node:http 零框架），前端 React+Vite+Tailwind+shadcn/ui。核心设计：parser 层统一屏蔽两种 jsonl 格式差异，上层统一操作 NormalizedMessage。",
+    "key_points": [
+      "技术选型：后端 node:http 零依赖，前端 React+Vite+Tailwind+shadcn/ui",
+      "Parser 抽象层：claude.ts + codex.ts 各自处理格式噪声，向上暴露统一的 NormalizedMessage 和 Round",
+      "数据流三步：scan（扫目录）→ parse（读jsonl分轮）→ export（生成md写Obsidian+回写manifest）",
+      "视觉风格：晨雾 Sage Mist，雾白 #F5F5F0 + 静谧青 #0891B2，字体 Lora/Raleway+Noto SC"
+    ]
+  },
+  {
+    "id": "aida-progress-snapshot",
+    "title": "AI 对话档案工具 -- 进度快照（2026-06-01）",
+    "filename": "ai-dialog-archive-tool-progress.md",
+    "type": "progress",
+    "tags": ["项目进度", "阶段6", "打包", "测试"],
+    "source_session": "019e826c-c296-7622-b8b9-7b2e9e06841a",
+    "date": "2026-06-01",
+    "summary": "阶段1-5全部完成：后端内核、6个HTTP路由、封面页、主界面、AI整理占位接口均已完成，35个后端测试+6个前端单测全绿，真实数据全链路通过。阶段6（打包与一键启动）尚未开始。",
+    "key_points": [
+      "阶段1-5完成，35后端测试+6前端单测全绿",
+      "阶段6目标：server托管前端dist实现同源、start.cmd一键启动、环境变量AIDA_MANIFEST/AIDA_EXPORT_DIR隔离测试",
+      "后续迭代方向：AI整理真实接入、暗色模式、列表虚拟化、导出模板可配置"
+    ]
+  }
+]

@@ -1,0 +1,33 @@
+{
+  "skill_name": "chenao-note-ai",
+  "evals": [
+    {
+      "id": 0,
+      "name": "single-concept-mcp",
+      "prompt": "请把这份与 AI 的对话记录二次整理成符合我 Obsidian 知识库规范的、可复用的结构化知识笔记，按 JSON 数组返回。对话 md 见附件。",
+      "expected_output": "单一概念主题（MCP 原理）。应产出 1 篇『概念页』，类型=概念、领域=技术沉淀。一句话定义 + 三层架构（协议层/传输层/实现层）应保留为关键点；'MCP=能力协议而非插件系统'这一心智模型应保留。文件名形如 20260527-概念-MCP原理.md。不应过度拆成多篇。来源应回指对话(codex, 2026-05-27)。人工块若无用户原话应留空/删除。输出为纯合法 JSON 数组。",
+      "files": ["C:\\Users\\RyanC\\Desktop\\test1\\test1.md"]
+    },
+    {
+      "id": 1,
+      "name": "single-troubleshoot-claude-popup",
+      "prompt": "帮我把这段 AI 对话里有价值的知识整理成我知识库的笔记，按我的模板规范来，JSON 数组返回。对话见附件。",
+      "expected_output": "单一排错主题（Claude 桌面端弹 CLI 终端）。应产出 1 篇，类型=流程（解决步骤）或案例，领域=技术沉淀。根因（Claude Desktop 3p 的 Cowork 后台调起 Claude Code CLI/node.exe 带 console 窗口）应保留；4 个解决方案（沙箱/关闭Cowork CLI/用1p版/最小化）应作为有序步骤或方案保留，含具体文件路径如 cowork-enabled-cli-ops.json。文件名形如 20260601-流程-Claude桌面端CLI弹窗解决.md。",
+      "files": ["C:\\Users\\RyanC\\Desktop\\test1\\test.md"]
+    },
+    {
+      "id": 2,
+      "name": "multitype-obsidian-kb",
+      "prompt": "把这份对话整理成知识笔记存进我的 Obsidian 库，按标准模板结构，返回 JSON 数组。附件是对话 md。",
+      "expected_output": "单一主题（用 Karpathy 思路构建 Obsidian+Claude 知识库），含多种知识类型但属同一主题。按『按主题切不按类型切』，正确结果是 **1 篇**：以概念/通用页为骨架，把 Karpathy 哲学+三层架构+文件结构+三大操作(Ingest/Query+Save/Lint)+四方案对比表 全部作为同一篇里的小节。各表格(工具表/方案对比)、schema.md 规范、realclaudian 用 haiku 建议切 sonnet 等细节应保留。**不应**因为出现了对比就拆出独立对比页（这是上一轮的过度拆分）。文件名带 20260602 前缀。",
+      "files": ["C:\\Users\\RyanC\\Desktop\\test1\\我想了解obsidian，构建知识数据库.md"]
+    },
+    {
+      "id": 3,
+      "name": "project-status-edgecase",
+      "prompt": "这段对话有什么值得沉淀进知识库的，帮我整理成笔记，JSON 数组返回。对话 md 附上。",
+      "expected_output": "项目/任务执行类对话（AI 汇报某具体项目的全貌：文件目录、模块职责、进度、下一步规划、配色）。按『普适性/复用性门槛』，这通篇是 AI 对该项目的执行规划与汇报，不具知识性，正确结果是 **0 篇**——输出 `<<<NO NOTES: 原因>>>`。可接受的边缘情况：仅当把某个能脱离该项目独立成立的普适设计思想（如『用适配层屏蔽多来源数据格式差异』）抽象成与项目无关的通用知识，单独成 1 篇；但绝不应产出以该项目文件目录/模块职责/进度为主体的笔记。乱码标题应被忽略。",
+      "files": ["C:\\Users\\RyanC\\Desktop\\test1\\[$zoom-out](C---User.md"]
+    }
+  ]
+}

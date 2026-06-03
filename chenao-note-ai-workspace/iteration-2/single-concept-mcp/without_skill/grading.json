@@ -1,0 +1,51 @@
+{
+  "eval_name": "single-concept-mcp",
+  "config": "without_skill",
+  "expectations": [
+    {
+      "text": "符合输出契约(哨兵块,后端可无损解析、无转义崩溃风险)",
+      "passed": false,
+      "evidence": "非哨兵契约(format=json); "
+    },
+    {
+      "text": "所有文件名符合 YYYYMMDD-类型-主题.md",
+      "passed": false,
+      "evidence": "MCP Server与业务脚本的边界.md, MCP协议原理与三层架构.md"
+    },
+    {
+      "text": "frontmatter必填字段完整",
+      "passed": false,
+      "evidence": "有缺失"
+    },
+    {
+      "text": "类型与领域均取自合法枚举",
+      "passed": false,
+      "evidence": "None/None, None/None"
+    },
+    {
+      "text": "状态均为草稿",
+      "passed": false,
+      "evidence": "状态=草稿"
+    },
+    {
+      "text": "切分按主题(同主题不因多类型而拆;项目执行类应0篇)",
+      "passed": false,
+      "evidence": "拆成2篇,本可合一"
+    },
+    {
+      "text": "忠实保留关键技术细节(代码/表格/参数)",
+      "passed": true,
+      "evidence": "内容保留"
+    },
+    {
+      "text": "人工块未被AI代笔",
+      "passed": true,
+      "evidence": "未代笔"
+    },
+    {
+      "text": "[本例] 单一主题合并为1篇、未拆",
+      "passed": false,
+      "evidence": "2篇,非1篇,自定义结构"
+    }
+  ]
+}

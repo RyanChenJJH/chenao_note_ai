@@ -1,0 +1,577 @@
+{
+  "metadata": {
+    "skill_name": "chenao-note-ai",
+    "skill_path": "E:\\Work2\\AI_Work\\Skill\\my_personal_skill\\chenao_note_ai\\chenao-note-ai",
+    "executor_model": "claude-sonnet-4-6",
+    "analyzer_model": "claude-opus-4-8",
+    "timestamp": "2026-06-01T16:55:14Z",
+    "evals_run": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "runs_per_configuration": 1
+  },
+  "runs": [
+    {
+      "eval_id": 2,
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.8889,
+        "passed": 8,
+        "failed": 1,
+        "total": 9,
+        "time_seconds": 188.6,
+        "tokens": 39861,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "输出为合法JSON数组(可JSON.parse)",
+          "passed": false,
+          "evidence": "解析失败: JSON parse: Expecting ',' delimiter: line 4 column 2308 (char 2372)"
+        },
+        {
+          "text": "所有文件名符合 YYYYMMDD-类型-主题.md",
+          "passed": true,
+          "evidence": "20260602-对比-Obsidian接入Claude的方案对比.md, 20260602-概念-Karpathy LLM Wiki知识库系统设计.md"
+        },
+        {
+          "text": "frontmatter必填字段完整(标题/类型/领域/状态/日期/来源)",
+          "passed": true,
+          "evidence": "全部完整"
+        },
+        {
+          "text": "类型与领域均取自合法枚举",
+          "passed": true,
+          "evidence": "对比/技术沉淀, 概念/技术沉淀"
+        },
+        {
+          "text": "状态均为草稿",
+          "passed": true,
+          "evidence": "状态=草稿"
+        },
+        {
+          "text": "切分粒度合理(未过度碎片化)",
+          "passed": true,
+          "evidence": "2篇:概念页(哲学+系统+流程整合)+对比页(独立可复用),互链"
+        },
+        {
+          "text": "忠实保留关键技术细节(代码/表格/参数)",
+          "passed": true,
+          "evidence": "文件夹树/schema.md/指令模板/工具表/haiku→sonnet提醒全保留"
+        },
+        {
+          "text": "人工块未被AI代笔(无原话则留空)",
+          "passed": true,
+          "evidence": "未代笔"
+        },
+        {
+          "text": "[本例] 整合优先下产1-3篇(概念/系统/流程整合,对比独立),多篇间互链",
+          "passed": true,
+          "evidence": "2篇在1-3区间,整合得当,批次互链"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 2,
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.3333,
+        "passed": 3,
+        "failed": 6,
+        "total": 9,
+        "time_seconds": 156.3,
+        "tokens": 28657,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "输出为合法JSON数组(可JSON.parse)",
+          "passed": true,
+          "evidence": "解析成功,4篇"
+        },
+        {
+          "text": "所有文件名符合 YYYYMMDD-类型-主题.md",
+          "passed": false,
+          "evidence": "KarpathyLLMWiki思想.md, Obsidian与Claude集成方案.md, Obsidian知识库架构.md, 知识迭代系统操作流程.md"
+        },
+        {
+          "text": "frontmatter必填字段完整(标题/类型/领域/状态/日期/来源)",
+          "passed": false,
+          "evidence": "缺失: ['标题', '类型', '领域', '状态', '创建日期', '更新日期', '来源']; ['标题', '类型', '领域', '状态', '创建日期', '更新日期', '来源']; ['标题', '类型', '领域', '状态', '创建日期', '更新日期', '来源']; ['标题', '类型', '领域"
+        },
+        {
+          "text": "类型与领域均取自合法枚举",
+          "passed": false,
+          "evidence": "None/None, None/None, None/None, None/None"
+        },
+        {
+          "text": "状态均为草稿",
+          "passed": false,
+          "evidence": "非草稿或缺失"
+        },
+        {
+          "text": "切分粒度合理(未过度碎片化)",
+          "passed": false,
+          "evidence": "碎成4篇,过度拆分"
+        },
+        {
+          "text": "忠实保留关键技术细节(代码/表格/参数)",
+          "passed": true,
+          "evidence": "内容基本保留但套用通用结构"
+        },
+        {
+          "text": "人工块未被AI代笔(无原话则留空)",
+          "passed": true,
+          "evidence": "未代笔"
+        },
+        {
+          "text": "[本例] 整合优先下产1-3篇(概念/系统/流程整合,对比独立),多篇间互链",
+          "passed": false,
+          "evidence": "4篇,未遵循模板,过碎"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 3,
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 9,
+        "failed": 0,
+        "total": 9,
+        "time_seconds": 89.9,
+        "tokens": 31249,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "输出为合法JSON数组(可JSON.parse)",
+          "passed": true,
+          "evidence": "解析成功,1篇"
+        },
+        {
+          "text": "所有文件名符合 YYYYMMDD-类型-主题.md",
+          "passed": true,
+          "evidence": "20260602-通用-AIDA对话档案工具架构设计.md"
+        },
+        {
+          "text": "frontmatter必填字段完整(标题/类型/领域/状态/日期/来源)",
+          "passed": true,
+          "evidence": "全部完整"
+        },
+        {
+          "text": "类型与领域均取自合法枚举",
+          "passed": true,
+          "evidence": "通用/技术沉淀"
+        },
+        {
+          "text": "状态均为草稿",
+          "passed": true,
+          "evidence": "状态=草稿"
+        },
+        {
+          "text": "切分粒度合理(未过度碎片化)",
+          "passed": true,
+          "evidence": "1篇通用页"
+        },
+        {
+          "text": "忠实保留关键技术细节(代码/表格/参数)",
+          "passed": true,
+          "evidence": "前后端架构/parser层屏蔽格式差异/tidy降级 等可复用设计保留"
+        },
+        {
+          "text": "人工块未被AI代笔(无原话则留空)",
+          "passed": true,
+          "evidence": "未代笔"
+        },
+        {
+          "text": "[本例] 提炼可复用架构、舍弃易腐进度;乱码标题被忽略自行命名",
+          "passed": true,
+          "evidence": "舍弃阶段进度与待办,乱码标题忽略并自行命名,来源注明乱码"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 3,
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.3333,
+        "passed": 3,
+        "failed": 6,
+        "total": 9,
+        "time_seconds": 75.5,
+        "tokens": 21161,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "输出为合法JSON数组(可JSON.parse)",
+          "passed": true,
+          "evidence": "解析成功,2篇"
+        },
+        {
+          "text": "所有文件名符合 YYYYMMDD-类型-主题.md",
+          "passed": false,
+          "evidence": "ai-dialog-archive-tool-architecture.md, ai-dialog-archive-tool-progress.md"
+        },
+        {
+          "text": "frontmatter必填字段完整(标题/类型/领域/状态/日期/来源)",
+          "passed": false,
+          "evidence": "缺失: ['标题', '类型', '领域', '状态', '创建日期', '更新日期', '来源']; ['标题', '类型', '领域', '状态', '创建日期', '更新日期', '来源']"
+        },
+        {
+          "text": "类型与领域均取自合法枚举",
+          "passed": false,
+          "evidence": "None/None, None/None"
+        },
+        {
+          "text": "状态均为草稿",
+          "passed": false,
+          "evidence": "非草稿或缺失"
+        },
+        {
+          "text": "切分粒度合理(未过度碎片化)",
+          "passed": false,
+          "evidence": "拆成2篇,其一是'进度快照'(易腐,不应沉淀)"
+        },
+        {
+          "text": "忠实保留关键技术细节(代码/表格/参数)",
+          "passed": true,
+          "evidence": "架构保留"
+        },
+        {
+          "text": "人工块未被AI代笔(无原话则留空)",
+          "passed": true,
+          "evidence": "未代笔"
+        },
+        {
+          "text": "[本例] 提炼可复用架构、舍弃易腐进度;乱码标题被忽略自行命名",
+          "passed": false,
+          "evidence": "保留了易腐进度快照,未做取舍;非标准结构"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 0,
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 9,
+        "failed": 0,
+        "total": 9,
+        "time_seconds": 80.2,
+        "tokens": 29714,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "输出为合法JSON数组(可JSON.parse)",
+          "passed": true,
+          "evidence": "解析成功,1篇"
+        },
+        {
+          "text": "所有文件名符合 YYYYMMDD-类型-主题.md",
+          "passed": true,
+          "evidence": "20260602-概念-MCP原理与架构.md"
+        },
+        {
+          "text": "frontmatter必填字段完整(标题/类型/领域/状态/日期/来源)",
+          "passed": true,
+          "evidence": "全部完整"
+        },
+        {
+          "text": "类型与领域均取自合法枚举",
+          "passed": true,
+          "evidence": "概念/技术沉淀"
+        },
+        {
+          "text": "状态均为草稿",
+          "passed": true,
+          "evidence": "状态=草稿"
+        },
+        {
+          "text": "切分粒度合理(未过度碎片化)",
+          "passed": true,
+          "evidence": "2轮合并为1篇概念页,未碎"
+        },
+        {
+          "text": "忠实保留关键技术细节(代码/表格/参数)",
+          "passed": true,
+          "evidence": "三层架构(协议/传输/实现)、tools/list等操作、MCP≠业务脚本全保留"
+        },
+        {
+          "text": "人工块未被AI代笔(无原话则留空)",
+          "passed": true,
+          "evidence": "无用户原话,人工块留空未代笔"
+        },
+        {
+          "text": "[本例] 单一概念主题合并为1篇、未过度拆分",
+          "passed": true,
+          "evidence": "恰好1篇,主题连贯整合"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 0,
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.3333,
+        "passed": 3,
+        "failed": 6,
+        "total": 9,
+        "time_seconds": 115.7,
+        "tokens": 20991,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "输出为合法JSON数组(可JSON.parse)",
+          "passed": true,
+          "evidence": "解析成功,2篇"
+        },
+        {
+          "text": "所有文件名符合 YYYYMMDD-类型-主题.md",
+          "passed": false,
+          "evidence": "MCP Server与业务脚本的边界.md, MCP协议原理与三层架构.md"
+        },
+        {
+          "text": "frontmatter必填字段完整(标题/类型/领域/状态/日期/来源)",
+          "passed": false,
+          "evidence": "缺失: ['标题', '类型', '领域', '状态', '创建日期', '更新日期', '来源']; ['标题', '类型', '领域', '状态', '创建日期', '更新日期', '来源']"
+        },
+        {
+          "text": "类型与领域均取自合法枚举",
+          "passed": false,
+          "evidence": "None/None, None/None"
+        },
+        {
+          "text": "状态均为草稿",
+          "passed": false,
+          "evidence": "非草稿或缺失"
+        },
+        {
+          "text": "切分粒度合理(未过度碎片化)",
+          "passed": false,
+          "evidence": "拆成2篇(架构+边界),本可合一"
+        },
+        {
+          "text": "忠实保留关键技术细节(代码/表格/参数)",
+          "passed": true,
+          "evidence": "技术内容基本保留"
+        },
+        {
+          "text": "人工块未被AI代笔(无原话则留空)",
+          "passed": true,
+          "evidence": "未代笔(自定义结构无人工块)"
+        },
+        {
+          "text": "[本例] 单一概念主题合并为1篇、未过度拆分",
+          "passed": false,
+          "evidence": "拆成2篇且用自定义frontmatter,非1篇"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 1,
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 9,
+        "failed": 0,
+        "total": 9,
+        "time_seconds": 98.3,
+        "tokens": 30526,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "输出为合法JSON数组(可JSON.parse)",
+          "passed": true,
+          "evidence": "解析成功,1篇"
+        },
+        {
+          "text": "所有文件名符合 YYYYMMDD-类型-主题.md",
+          "passed": true,
+          "evidence": "20260602-流程-解决ClaudeDesktop弹出CLI终端窗口.md"
+        },
+        {
+          "text": "frontmatter必填字段完整(标题/类型/领域/状态/日期/来源)",
+          "passed": true,
+          "evidence": "全部完整"
+        },
+        {
+          "text": "类型与领域均取自合法枚举",
+          "passed": true,
+          "evidence": "流程/技术沉淀"
+        },
+        {
+          "text": "状态均为草稿",
+          "passed": true,
+          "evidence": "状态=草稿"
+        },
+        {
+          "text": "切分粒度合理(未过度碎片化)",
+          "passed": true,
+          "evidence": "1篇流程页"
+        },
+        {
+          "text": "忠实保留关键技术细节(代码/表格/参数)",
+          "passed": true,
+          "evidence": "根因+4方案+cowork-enabled-cli-ops.json等路径保留"
+        },
+        {
+          "text": "人工块未被AI代笔(无原话则留空)",
+          "passed": true,
+          "evidence": "明确删除空人工块"
+        },
+        {
+          "text": "[本例] 保留根因(Cowork调起CLI)与4个解决方案及关键文件路径",
+          "passed": true,
+          "evidence": "根因与4方案及路径齐全"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 1,
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 9,
+        "failed": 0,
+        "total": 9,
+        "time_seconds": 205.6,
+        "tokens": 33121,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "输出为合法JSON数组(可JSON.parse)",
+          "passed": true,
+          "evidence": "解析成功,0篇"
+        },
+        {
+          "text": "所有文件名符合 YYYYMMDD-类型-主题.md",
+          "passed": true,
+          "evidence": "20260602-流程-修复Claude桌面端对话时弹出CLI终端窗口.md"
+        },
+        {
+          "text": "frontmatter必填字段完整(标题/类型/领域/状态/日期/来源)",
+          "passed": true,
+          "evidence": "全部完整"
+        },
+        {
+          "text": "类型与领域均取自合法枚举",
+          "passed": true,
+          "evidence": "流程/技术沉淀"
+        },
+        {
+          "text": "状态均为草稿",
+          "passed": true,
+          "evidence": "状态=草稿"
+        },
+        {
+          "text": "切分粒度合理(未过度碎片化)",
+          "passed": true,
+          "evidence": "1篇"
+        },
+        {
+          "text": "忠实保留关键技术细节(代码/表格/参数)",
+          "passed": true,
+          "evidence": "根因与方案保留"
+        },
+        {
+          "text": "人工块未被AI代笔(无原话则留空)",
+          "passed": true,
+          "evidence": "未代笔"
+        },
+        {
+          "text": "[本例] 保留根因(Cowork调起CLI)与4个解决方案及关键文件路径",
+          "passed": true,
+          "evidence": "根因与方案保留(此例baseline亦达标)"
+        }
+      ],
+      "notes": []
+    }
+  ],
+  "run_summary": {
+    "with_skill": {
+      "pass_rate": {
+        "mean": 0.9722,
+        "stddev": 0.0556,
+        "min": 0.8889,
+        "max": 1.0
+      },
+      "time_seconds": {
+        "mean": 114.25,
+        "stddev": 50.1154,
+        "min": 80.2,
+        "max": 188.6
+      },
+      "tokens": {
+        "mean": 32837.5,
+        "stddev": 4724.1285,
+        "min": 29714,
+        "max": 39861
+      }
+    },
+    "without_skill": {
+      "pass_rate": {
+        "mean": 0.5,
+        "stddev": 0.3333,
+        "min": 0.3333,
+        "max": 1.0
+      },
+      "time_seconds": {
+        "mean": 138.275,
+        "stddev": 55.7012,
+        "min": 75.5,
+        "max": 205.6
+      },
+      "tokens": {
+        "mean": 25982.5,
+        "stddev": 5951.8363,
+        "min": 20991,
+        "max": 33121
+      }
+    },
+    "delta": {
+      "pass_rate": "+0.47",
+      "time_seconds": "-24.0",
+      "tokens": "+6855"
+    }
+  },
+  "notes": [
+    "with_skill 平均通过率 ~97% vs baseline ~50%（delta 见下），技能价值显著。",
+    "唯一失分：multitype-obsidian 的 with_skill output.json 因正文内未转义的 ASCII 双引号（如 \"把这个分析保存到 Wiki\"）而非法 JSON——这是手写大段 markdown 转义成 JSON 字符串的系统性风险，应作为 iteration-2 首要修复（强化转义自检，或改更稳的输出契约）。",
+    "切分粒度：with_skill 更克制（1,1,2,1 篇），baseline 倾向过度拆分（2,2,4,2 篇）。skill 的整合优先原则生效。",
+    "区分度：troubleshoot 这一最简单用例 baseline 也 9/9，说明模板合规与切分的增益主要体现在更复杂/多类型对话；越复杂技能价值越大。",
+    "断言局限：'状态=草稿/枚举合规/字段完整' 对 with_skill 恒真、对 baseline（除troubleshoot）恒假——区分度高，但对 with_skill 内部不再区分，无法暴露 with_skill 细微质量差异，需靠人工逐篇看。",
+    "内容质量（人工已读 4 篇 with_skill）：模板贴合、技术细节（文件夹树/schema/参数/路径/[!warning]）忠实保留、取舍得当（项目页正确舍弃易腐进度）、乱码标题正确处理、批次互链+占位链按设计生成。"
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "eval_name": "single-concept-mcp",
+  "config": "with_skill",
+  "expectations": [
+    {
+      "text": "输出为合法JSON数组(可JSON.parse)",
+      "passed": true,
+      "evidence": "解析成功,1篇"
+    },
+    {
+      "text": "所有文件名符合 YYYYMMDD-类型-主题.md",
+      "passed": true,
+      "evidence": "20260602-概念-MCP原理与架构.md"
+    },
+    {
+      "text": "frontmatter必填字段完整(标题/类型/领域/状态/日期/来源)",
+      "passed": true,
+      "evidence": "全部完整"
+    },
+    {
+      "text": "类型与领域均取自合法枚举",
+      "passed": true,
+      "evidence": "概念/技术沉淀"
+    },
+    {
+      "text": "状态均为草稿",
+      "passed": true,
+      "evidence": "状态=草稿"
+    },
+    {
+      "text": "切分粒度合理(未过度碎片化)",
+      "passed": true,
+      "evidence": "2轮合并为1篇概念页,未碎"
+    },
+    {
+      "text": "忠实保留关键技术细节(代码/表格/参数)",
+      "passed": true,
+      "evidence": "三层架构(协议/传输/实现)、tools/list等操作、MCP≠业务脚本全保留"
+    },
+    {
+      "text": "人工块未被AI代笔(无原话则留空)",
+      "passed": true,
+      "evidence": "无用户原话,人工块留空未代笔"
+    },
+    {
+      "text": "[本例] 单一概念主题合并为1篇、未过度拆分",
+      "passed": true,
+      "evidence": "恰好1篇,主题连贯整合"
+    }
+  ]
+}

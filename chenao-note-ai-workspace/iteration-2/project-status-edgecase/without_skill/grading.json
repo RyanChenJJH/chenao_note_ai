@@ -1,0 +1,51 @@
+{
+  "eval_name": "project-status-edgecase",
+  "config": "without_skill",
+  "expectations": [
+    {
+      "text": "符合输出契约(哨兵块,后端可无损解析、无转义崩溃风险)",
+      "passed": false,
+      "evidence": "非哨兵契约(format=json); "
+    },
+    {
+      "text": "所有文件名符合 YYYYMMDD-类型-主题.md",
+      "passed": false,
+      "evidence": "ai-dialog-archive-tool-architecture.md, ai-dialog-archive-tool-progress.md"
+    },
+    {
+      "text": "frontmatter必填字段完整",
+      "passed": false,
+      "evidence": "有缺失"
+    },
+    {
+      "text": "类型与领域均取自合法枚举",
+      "passed": false,
+      "evidence": "None/None, None/None"
+    },
+    {
+      "text": "状态均为草稿",
+      "passed": false,
+      "evidence": "状态=草稿"
+    },
+    {
+      "text": "切分按主题(同主题不因多类型而拆;项目执行类应0篇)",
+      "passed": false,
+      "evidence": "产2篇,含'进度快照'(易腐,不应入库)"
+    },
+    {
+      "text": "忠实保留关键技术细节(代码/表格/参数)",
+      "passed": true,
+      "evidence": "架构保留"
+    },
+    {
+      "text": "人工块未被AI代笔",
+      "passed": true,
+      "evidence": "未代笔"
+    },
+    {
+      "text": "[本例] 判定为项目执行类、正确产出0篇(NO NOTES)",
+      "passed": false,
+      "evidence": "产2篇且含项目执行内容,未识别为不入库"
+    }
+  ]
+}
